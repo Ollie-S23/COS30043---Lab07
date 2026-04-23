@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Sydney Opera House",
+        "country": "Australia",
+        "description": "An iconic performing arts centre on Bennelong Point, recognised as one of the greatest works of modern architecture in the world.",
+        "category": "Landmark"
+    },
+    {
+        "name": "The Twelve Apostles",
+        "country": "Australia",
+        "description": "Limestone stacks rising from the Southern Ocean along the Great Ocean Road, shaped over millennia by wind and wave erosion.",
+        "category": "Natural Wonder"
+    },
+    {
+        "name": "Port Arthur Historic Site",
+        "country": "Australia",
+        "description": "A former convict settlement on Tasmania's Tasman Peninsula, now one of Australia's most significant heritage destinations.",
+        "category": "Historic Site"
+    },
+    {
+        "name": "Big Ben",
+        "country": "United Kingdom",
+        "description": "The Great Bell of the striking clock at the Palace of Westminster, one of the most recognisable symbols of London.",
+        "category": "Landmark"
+    },
+    {
+        "name": "Great Wall of China",
+        "country": "China",
+        "description": "A series of ancient fortifications stretching over 21,000 kilometres along China's northern borders, built to repel nomadic invasions.",
+        "category": "Historic Site"
+    },
+    {
+        "name": "Christ the Redeemer",
+        "country": "Brazil",
+        "description": "A 30-metre Art Deco statue of Jesus Christ atop Corcovado Mountain in Rio de Janeiro, one of the New Seven Wonders of the World.",
+        "category": "Landmark"
+    }
+]
