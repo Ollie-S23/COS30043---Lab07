@@ -20,7 +20,7 @@
             </div>
         </div>
         <img class="col-12 col-md-6 col-lg-3 " v-if="checkLocations === 'Australia'" src="/australia.jpg" alt="Australia">
-        <img class="col-sm-12 col-md-6 col-lg-3" v-if="checkLocations === 'Overseas'" src="/international.jpg" alt="Overseas">
+        <img class="col-12 col-md-6 col-lg-3 " v-if="checkLocations === 'Overseas'" src="/international.jpg" alt="Overseas">
 
         
     </div>

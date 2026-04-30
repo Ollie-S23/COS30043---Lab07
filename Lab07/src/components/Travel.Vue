@@ -1,66 +1,28 @@
 <template>
     <div class="container mt-4">
-        <h1>Travel</h1>
+        <h1 class="mb-4">Travel</h1>
 
-        <div class="d-flex flex-column flex-lg-row align-items-lg-center mb-3 gap-3">
-            <div class="d-flex align-items-center">
-                <label for="sName" class="me-2">Name</label>
-                <input type="text" id="sName" v-model="search.name" class="form-control" style="width: 160px;">
-            </div>
-            <div class="d-flex align-items-center">
-                <label for="sCountry" class="me-2">Country</label>
-                <input type="text" id="sCountry" v-model="search.country" class="form-control" style="width: 160px;">
-            </div>
-            <div class="d-flex align-items-center">
-                <label for="sDesc" class="me-2">Description</label>
-                <input type="text" id="sDesc" v-model="search.description" class="form-control" style="width: 200px;">
-            </div>
+        <div class="input-group mb-4">
+            <input type="text" class="form-control" placeholder="Search destinations..." v-model="query">
         </div>
 
-        <div class="mb-3">
-            <label class="fw-bold me-3">Category</label>
-            <div class="d-flex flex-column flex-lg-row gap-3">
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" id="catAll" v-model="search.category" value="All">
-                    <label class="form-check-label" for="catAll">All</label>
-                </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" id="catLandmark" v-model="search.category" value="Landmark">
-                    <label class="form-check-label" for="catLandmark">Landmark</label>
-                </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" id="catNatural" v-model="search.category" value="Natural Wonder">
-                    <label class="form-check-label" for="catNatural">Natural Wonder</label>
-                </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" id="catHistoric" v-model="search.category" value="Historic Site">
-                    <label class="form-check-label" for="catHistoric">Historic Site</label>
-                </div>
-            </div>
+        <div v-if="filteredDestinations.length === 0" class="text-center text-muted py-5">
+            No matching destinations found.
         </div>
 
-        <div class="table-responsive">
-            <table class="table table-striped table-hover">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Country</th>
-                        <th>Description</th>
-                        <th>Category</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="dest in filteredDestinations" :key="dest.name">
-                        <td>{{ dest.name }}</td>
-                        <td>{{ dest.country }}</td>
-                        <td>{{ dest.description }}</td>
-                        <td>{{ dest.category }}</td>
-                    </tr>
-                    <tr v-if="filteredDestinations.length === 0">
-                        <td colspan="4" class="text-center">No matching destinations found.</td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col" v-for="dest in filteredDestinations" :key="dest.name">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ dest.name }}</h5>
+                        <span class="badge bg-secondary mb-2">{{ dest.category }}</span>
+                        <p class="card-text text-muted">{{ dest.description }}</p>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        {{ dest.country }}
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </template>
@@ -72,23 +34,19 @@ export default {
     data() {
         return {
             destinations: [],
-            search: {
-                name: '',
-                country: '',
-                description: '',
-                category: 'All'
-            }
+            query: ''
         }
     },
     computed: {
         filteredDestinations() {
-            return this.destinations.filter(dest => {
-                const matchName = dest.name.toLowerCase().startsWith(this.search.name.toLowerCase());
-                const matchCountry = dest.country.toLowerCase().startsWith(this.search.country.toLowerCase());
-                const matchDesc = dest.description.toLowerCase().startsWith(this.search.description.toLowerCase());
-                const matchCategory = this.search.category === 'All' || dest.category === this.search.category;
-                return matchName && matchCountry && matchDesc && matchCategory;
-            });
+            const q = this.query.toLowerCase();
+            if (!q) return this.destinations;
+            return this.destinations.filter(dest =>
+                dest.name.toLowerCase().includes(q) ||
+                dest.country.toLowerCase().includes(q) ||
+                dest.description.toLowerCase().includes(q) ||
+                dest.category.toLowerCase().includes(q)
+            );
         }
     },
     methods: {

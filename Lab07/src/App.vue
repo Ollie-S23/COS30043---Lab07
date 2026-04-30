@@ -18,7 +18,7 @@ import { RouterLink, RouterView } from 'vue-router'
   <footer>
         <div class="container">
             <div class="col-12">
-                <p class="grid-demo">&copy; 2025 Oliver Scott. All rights reserved.</p>
+                <p class="grid-demo">&copy; 2026 Oliver Scott. All rights reserved.</p>
             </div>
         </div>
     </footer>
