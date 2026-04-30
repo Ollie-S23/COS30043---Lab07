@@ -51,7 +51,7 @@ export default {
     },
     methods: {
         loadDests() {
-            fetch("/destinations.json")
+            fetch("./destinations.json")
                 .then(response => {
                     if (response.ok) return response.json();
                     throw new Error("Could not load destination data");
